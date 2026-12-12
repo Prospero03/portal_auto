@@ -5,9 +5,37 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: rgb(243, 243, 243);
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+
+.container{
+  max-width: 1440px;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  margin: 24px auto;
+  padding: 0px 12px;
+}
+
+h1{
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.order-card{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.order-status{
+  display: flex;
+  gap: 8px;
 }

@@ -1,7 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 
 const Profile = () => {
@@ -26,9 +26,11 @@ const Profile = () => {
     },[server, navigate])
     return (
         <div>
-            <span>Привет {UserData?.full_name}!</span>
-            {/* 3.	Страница просмотра заявок.  */}
-            {/* 4.	Страница формирования заявки.  */}
+            <h1>Привет {UserData?.full_name}!</h1>
+            <br/>
+            <Link to="/order/show">Страница просмотра заявок.</Link>
+            <br/>
+            <Link to="/order">Страница формирования заявки.</Link>
         </div>
     )
 }
