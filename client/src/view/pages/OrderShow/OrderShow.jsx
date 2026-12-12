@@ -3,18 +3,23 @@ import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
+import FormReview from '../../components/FormReview/FormReview';
+import ReviewShow from '../../components/ReviewShow/ReviewShow';
 
 const OrderShow = () => {
     const [OrderData, setOrderData] = useState();
+    const [reviews, setReviews] = useState([]);
     const server = useSelector((state)=>state.prod.link)
     const navigate = useNavigate()
     useEffect(()=>{
       const fetch = async()=>{
         try {
-            const res = await axios.get(`${server}/api/v1/user/order/index`,
-                {withCredentials:true}
-            )
+            const [res, reviewRes] = await Promise.all([
+                axios.get(`${server}/api/v1/user/order/index`, {withCredentials:true}),
+                axios.get(`${server}/api/v1/user/review/index`, {withCredentials:true})
+            ])
             setOrderData(res.data.data)
+            setReviews(reviewRes.data.data)
             console.log(res.data.data)
         } catch (error) {
             navigate('/')
@@ -36,6 +41,15 @@ const OrderShow = () => {
                         <div>Способ получения: {item?.delivery}</div>
                         <div>Способ оплаты: {item?.payment}</div>
                         <div>Статус: {item?.status}</div>
+                        
+                        <div>
+                            <FormReview/>
+                        </div>
+
+                        <div>
+                            <ReviewShow review={reviews.find((review)=>review.orderId === item.id)}/>
+                        </div>
+                        
                     </div>
                 )
             })}

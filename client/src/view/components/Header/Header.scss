@@ -1,0 +1,22 @@
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid gray;
+    &-link{
+        font-size: 16px;
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        &--logo {
+            margin-inline-end: auto;
+        }
+        &:hover{
+            color: rgb(40, 68, 255);
+        }
+    }
+}
