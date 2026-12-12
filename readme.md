@@ -9,5 +9,8 @@
 
 ### Запуск клиента
 
+Установка node_modules
+`npm i`
+
 Запуск клиента
 `npm run start`
