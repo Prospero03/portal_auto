@@ -8,6 +8,9 @@ import Login from './view/pages/Login/Login'
 import { useDispatch, useSelector } from 'react-redux'
 import axios from 'axios'
 import { authActions } from './store/authSlice'
+import Profile from './view/pages/Profile/Profile'
+import AdminLayout from './admin/layouts/AdminLayout'
+import Dashboard from './admin/pages/Dashboard/Dashboard'
 
 const App = () => {
     const server = useSelector((state)=>state.prod.link)
@@ -32,6 +35,10 @@ const App = () => {
             <Route index element={<Home/>}/>
             <Route path='/register' element={<Register/>}/>
             <Route path='/login' element={<Login/>}/>
+            <Route path='/profile' element={<Profile/>}/>
+          </Route>
+          <Route path='/admin' element={<AdminLayout/>}>
+            <Route index element={<Dashboard/>}/>
           </Route>
         </Routes>
       </Router>

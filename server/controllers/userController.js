@@ -68,7 +68,7 @@ class userController{
             maxAge: 30 * 24 * 60 * 60 * 1000
         })
 
-        return res.status(200).json({success:true, message: 'вы успешно вошли'})
+        return res.status(200).json({success:true, message: 'вы успешно вошли',  role: existingUser.role})
     }
     async cookie(req,res){
         const token = req.cookies.ApiToken
@@ -76,6 +76,10 @@ class userController{
             return res.status(200).json({success:true, message:false})
         }
         return res.status(200).json({success:true, message:true})
+    }
+     async profile(req,res){
+        const {user} = req
+        return res.status(200).json({success:true, data:user})
     }
 }
 
