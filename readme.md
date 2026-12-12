@@ -23,9 +23,15 @@
 
 Путь: /bd
 
+## Дизайн
+
+Путь: /design
+
 ## ER Диаграмма
 
 Путь: /diagram_er
+
+
 
 <p align="center">
   <img src="diagram_er/exam12_12.jpg" width="1080" alt="ER-Диаграмма">
