@@ -12,15 +12,33 @@ const User = database.define('users', {
     role:{type: DataTypes.ENUM('user','admin'), defaultValue:'user'},
 })
 
-module.exports = {
-    User
-}
+const Order = database.define('orders', {
+    id:{type:DataTypes.INTEGER, primaryKey:true, autoIncrement:true},
+    name:{type:DataTypes.STRING},
+    date_order:{type:DataTypes.DATE},
+    date_start:{type:DataTypes.DATE},
+    delivery: {type:DataTypes.ENUM('самовывоз', 'доставка по адресу')},
+    payment: {type:DataTypes.ENUM('при получении', 'переводом по СБП')},
+    status:{type:DataTypes.ENUM('Новая', 'Машина назначена', 'Завершено'), defaultValue:'Новая'},
+})
 
-// TODO
-// логин латиница + цифры 6
-// пароль 8 
-// фио кирил + пробелы
-// телефон 8(XXX)XXX-XX-XX)
-// email формат email
-// все обязательны
-// кнопка "создать пользователя"
+const Review = database.define('reviews', {
+    id:{type:DataTypes.INTEGER, primaryKey:true, autoIncrement:true},
+    text:{type:DataTypes.TEXT},
+    rating:{type:DataTypes.INTEGER}
+})
+
+User.hasMany(Order)
+Order.belongsTo(User)
+
+User.hasMany(Review)
+Review.belongsTo(User)
+
+Order.hasOne(Review)
+Review.belongsTo(Order)
+
+module.exports = {
+    User,
+    Order,
+    Review
+}

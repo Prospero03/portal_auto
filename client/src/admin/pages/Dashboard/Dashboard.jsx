@@ -24,7 +24,7 @@ const Dashboard = () => {
 
       }
       fetch()
-    },[server])
+    },[server, navigate])
     return (
         <div>
             <span>Привет {AdminData?.full_name}!</span>
